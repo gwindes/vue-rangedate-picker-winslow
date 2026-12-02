@@ -1,6 +1,4 @@
-// import all helpers
-const helpersContext = require.context('../helpers', true)
-helpersContext.keys().forEach(helpersContext)
+import '../helpers/entry'
 
 // require all test files
 const testsContext = require.context('./', true, /\.test/)
