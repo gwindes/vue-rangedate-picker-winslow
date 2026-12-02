@@ -11,15 +11,19 @@ const availableMonths = {
     'Desember'],
   FR: ['Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre',
     'Décembre'],
+  GA: ['Eanáir', 'Feabhra', 'Márta', 'Aibreán', 'Bealtaine', 'Meitheamh', 'Lúil', 'Lúnasa', 'Meán Fómhair', 'Deireadh Fómhair', 'Samhain', 'Nollaig'],
   NL: ['Januari', 'Februari', 'Maart', 'April', 'Mei', 'Juni', 'Juli', 'Augustus', 'September', 'Oktober', 'November',
     'December']
 }
+
+
 
 const availableShortDays = {
   EN: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
   ES: ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sab'],
   ID: ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'],
   FR: ['Dim', 'Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam'],
+  GA: ['Dom', 'Lua', 'Mái', 'Céa', 'Déa', 'hAo', 'Sat'],
   NL: ['Zon', 'Maa', 'Din', 'Woe', 'Don', 'Vri', 'Zat']
 }
 
@@ -51,6 +55,13 @@ const presetRangeLabel = {
     lastMonth: 'Mois Dernier',
     lastSevenDays: '7 Derniers Jours',
     lastThirtyDays: '30 Derniers Jours'
+  },
+  GA: {
+    today: "Innui",
+    thisMonth: 'Mí',
+    lastMonth: 'Mí ó Shin',
+    lastSevenDays: 'Na 7 Lá Seo Caite',
+    lastThirtyDays: 'Na 30 Lá Seo Caite'
   },
   NL: {
     today: 'Vandaag',
