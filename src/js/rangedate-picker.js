@@ -17,7 +17,6 @@ const availableMonths = {
 }
 
 
-
 const availableShortDays = {
   EN: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
   ES: ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sab'],
@@ -162,6 +161,7 @@ const defaultPresets = function (i18n = defaultI18n) {
 
 export default {
   name: 'vue-rangedate-picker',
+  emits: ['selected'],
   props: {
     configs: {
       type: Object,
@@ -252,7 +252,7 @@ export default {
       return this.shortDays || availableShortDays[this.i18n]
     },
     s: function () {
-      return Object.assign({}, defaultStyle, this.style)
+      return Object.assign({}, defaultStyle, this.styles)
     },
     startMonthDay: function () {
       return new Date(this.activeYearStart, this.activeMonthStart, 1).getDay()

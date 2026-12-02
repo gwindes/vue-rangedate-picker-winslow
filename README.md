@@ -1,7 +1,7 @@
 # VueRangedatePicker
 
 [![npm](https://img.shields.io/npm/v/vue-rangedate-picker-winslow.svg)](https://www.npmjs.com/package/vue-rangedate-picker-winslow)
-[![vue2](https://img.shields.io/badge/vue-2.x-brightgreen.svg)](https://vuejs.org/) 
+[![vue3](https://img.shields.io/badge/vue-3.x-brightgreen.svg)](https://vuejs.org/)
 
 
 > Vue Date picker with range selection
@@ -20,23 +20,29 @@ npm install --save vue-rangedate-picker-winslow
 
 ### Bundler (Webpack, Rollup)
 
+The package's default entry exports the component, so register it on your Vue 3 app:
+
 ```js
-import Vue from 'vue'
+import { createApp } from 'vue'
+import App from './App.vue'
 import VueRangedatePicker from 'vue-rangedate-picker-winslow'
 
-Vue.use(VueRangedatePicker)
+const app = createApp(App)
+app.component('vue-rangedate-picker', VueRangedatePicker)
+app.mount('#app')
 ```
+
+Then use `<vue-rangedate-picker @selected="onDateSelected" />` in your app.
+The bundle injects styles into the DOM and cannot be imported during server-side rendering.
+When working from this repository, the plugin in `src/index.js` can instead be
+registered with `app.use(plugin)`, as shown in `src/demo.js`.
 
 ### Browser
 
-```html
-<!-- Include after Vue -->
-<!-- Local files -->
-<script src="vue-rangedate-picker-winslow/dist/vue-rangedate-picker.min.js"></script>
-
-<!-- From CDN -->
-<script src="https://unpkg.com/vue-rangedate-picker-winslow"></script>
-```
+The `dist/vue-rangedate-picker.min.js` build exports the plugin as
+`window.VueRangedatePicker`; register it with `app.use(window.VueRangedatePicker)`
+before mounting your Vue 3 app. The package's default CDN entry is the component
+bundle, not this plugin build.
 
 ### Available Events
 
@@ -246,7 +252,12 @@ You can pass these below props to `<vue-rangedate-picker :props="props"></vue-ra
 
 ## Development
 
-### Launch visual tests
+### Run the development demo
+
+`src/demo.js` mounts on the `<app>` element in `test/unit/index.html` and
+shows full and compact pickers. The current checked-in development dependencies
+still use Vue 2 and its loader; migrate them to Vue 3-compatible versions before
+running this demo. The separate `demo/index.html` is a legacy Vue 2 demo.
 
 ```bash
 npm run dev
@@ -255,12 +266,12 @@ npm run dev
 ### Launch Karma with coverage
 
 ```bash
-npm run dev:coverage
+npm run test:cover
 ```
 
 ### Build
 
-Bundle the js and css of to the `dist` folder:
+Build the JavaScript bundles in the `dist` folder:
 
 ```bash
 npm run build
@@ -269,8 +280,7 @@ npm run build
 
 ## Publishing
 
-The `prepublish` hook will ensure dist files are created before publishing. This
-way you don't need to commit them in your repository.
+Build the distribution before publishing; there is no `prepublish` build hook.
 
 ```bash
 # Bump the version first

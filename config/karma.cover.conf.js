@@ -1,7 +1,7 @@
 const base = require('./karma.base.conf')
 
 module.exports = config => {
-  const options = Object.assign(base, {
+  const options = Object.assign({}, base, {
     browsers: ['ChromeHeadless'],
     reporters: ['mocha', 'coverage'],
     coverageReporter: {

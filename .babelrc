@@ -1,13 +1,12 @@
 {
   "presets": [
-    ["es2015", {
+    ["@babel/preset-env", {
       "modules": false
-      }],
-    "flow-vue"
+    }],
+    "@babel/preset-flow"
   ],
   "plugins": [
-    "babel-plugin-espower",
-    "transform-runtime"
+    "@babel/plugin-transform-runtime"
   ],
   "env": {
     "test": {

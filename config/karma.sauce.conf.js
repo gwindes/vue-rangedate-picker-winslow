@@ -79,7 +79,7 @@ const batches = [
 module.exports = config => {
   const batch = batches[process.argv[5] || 0]
 
-  config.set(Object.assign(base, {
+  config.set(Object.assign({}, base, {
     singleRun: true,
     browsers: Object.keys(batch),
     customLaunchers: batch,

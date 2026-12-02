@@ -1,12 +1,14 @@
 const path = require('path')
 const webpack = require('webpack')
 const CopyWebpackPlugin = require('copy-webpack-plugin')
+const { VueLoaderPlugin } = require('vue-loader')
 
 function resolve (dir) {
   return path.join(__dirname, '..', dir)
 }
 
 module.exports = {
+  mode: 'development',
   entry: {
     tests: 'mocha-loader!./test/unit/index.js',
     demo: './src/demo.js'
@@ -14,12 +16,12 @@ module.exports = {
   resolve: {
     extensions: ['.js', '.vue'],
     alias: {
-      vue: 'vue/dist/vue.js',
+      vue: 'vue/dist/vue.esm-bundler.js',
       '@': resolve('src')
     }
   },
   output: {
-    path: path.resolve(__dirname, '/test/unit'),
+    path: resolve('test/unit'),
     filename: '[name].js',
     publicPath: '/'
   },
@@ -31,21 +33,27 @@ module.exports = {
     },
     {
       test: /\.vue$/,
-      loader: 'vue-loader',
-      options: {
-        loaders: {
-          js: 'babel-loader!eslint-loader'
-        }
-      }
+      loader: 'vue-loader'
+    },
+    {
+      test: /\.css$/,
+      use: ['vue-style-loader', { loader: 'css-loader', options: { esModule: false } }]
     }]
   },
   plugins: [
+    new VueLoaderPlugin(),
     new webpack.DefinePlugin({
-      'process.env': {
-        NODE_ENV: '"development"'
-      }
+      __VUE_OPTIONS_API__: true,
+      __VUE_PROD_DEVTOOLS__: false,
+      __VUE_PROD_HYDRATION_MISMATCH_DETAILS__: false
     }),
-    new CopyWebpackPlugin([ { from: 'src/assets', to: 'assets' } ])
+    new webpack.ProvidePlugin({ process: 'process/browser' }),
+    new CopyWebpackPlugin({ patterns: [ { from: resolve('src/assets'), to: 'assets', noErrorOnMissing: true } ] })
   ],
-  devtool: '#eval-source-map'
+  devServer: {
+    static: { directory: resolve('test/unit') },
+    hot: true,
+    open: true
+  },
+  devtool: 'eval-source-map'
 }
