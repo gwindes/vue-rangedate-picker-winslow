@@ -1,19 +1,7 @@
-// /** Lines below are already loaded in /test/helpers/entry.js
-// import Vue from 'vue'
-// import plugin from './index'
-// import 'babel-polyfill' // promise and etc ...
-//
-// Vue.config.productionTip = false
-// Vue.use(plugin)
-//
-// window.Vue = Vue
-// Vue.config.debug = true
-// */
+import { createApp } from 'vue'
+import plugin from './index'
 
-import VueRangeDatePicker from './RangedatePicker.vue'
-
-new window.Vue({
-  el: 'app',
+const app = createApp({
   template: `<div id="demo">
 <div>
 <strong>Full form</strong>
@@ -23,6 +11,8 @@ new window.Vue({
 <strong>Compact (mobile)</strong>
 <vue-rangedate-picker compact="true"></vue-rangedate-picker>
 </div>
-</div>`,
-  components: { VueRangeDatePicker }
+</div>`
 })
+
+app.use(plugin)
+app.mount('app')

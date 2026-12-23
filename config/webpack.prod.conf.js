@@ -1,17 +1,16 @@
 const path = require('path')
-const webpack = require('webpack')
-const merge = require('webpack-merge')
-const CopyWebpackPlugin = require('copy-webpack-plugin')
+const { merge } = require('webpack-merge')
+const { VueLoaderPlugin } = require('vue-loader')
 
 function resolve (dir) {
   return path.join(__dirname, '..', dir)
 }
 
 const commonConfig = {
+  mode: 'production',
   resolve: {
     extensions: ['.vue', '.js'],
     alias: {
-      vue: 'vue/dist/vue.js',
       '@': resolve('src')
     }
   },
@@ -26,35 +25,18 @@ const commonConfig = {
     },
     {
       test: /\.vue$/,
-      loader: 'vue-loader',
-      options: {
-        loaders: {
-          js: 'babel-loader!eslint-loader'
-        }
-      }
+      loader: 'vue-loader'
     },
     {
       test: /\.css$/,
-      loader: 'style!less!css'
+      use: ['vue-style-loader', { loader: 'css-loader', options: { esModule: false } }]
     }]
   },
   externals: {
-    vue: 'vue'
+    vue: { commonjs: 'vue', commonjs2: 'vue', amd: 'vue', root: 'Vue', window: 'Vue' }
   },
   plugins: [
-    new webpack.DefinePlugin({
-      'process.env': {
-        NODE_ENV: '"production"'
-      }
-    }),
-    new webpack.optimize.UglifyJsPlugin( {
-      minimize : true,
-      sourceMap : false,
-      mangle: true,
-      compress: {
-        warnings: false
-      }
-    })
+    new VueLoaderPlugin()
   ]
 }
 module.exports = [
@@ -63,15 +45,21 @@ module.exports = [
     output: {
       filename: 'vue-rangedate-picker.min.js',
       libraryTarget: 'window',
-      library: 'VueRangedatePicker'
+      library: 'VueRangedatePicker',
+      libraryExport: 'default'
     }
   }),
   merge(commonConfig, {
     entry: resolve('src/RangedatePicker.vue'),
+    optimization: {
+      minimize: false
+    },
     output: {
       filename: 'vue-rangedate-picker.js',
       libraryTarget: 'umd',
       library: 'vue-rangedate-picker',
+      libraryExport: 'default',
+      globalObject: 'this',
       umdNamedDefine: true
     }
   })
